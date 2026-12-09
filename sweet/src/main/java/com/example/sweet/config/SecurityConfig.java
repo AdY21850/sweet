@@ -66,7 +66,7 @@ public class SecurityConfig {
 
                         // 🔓 PUBLIC SWEETS FETCH
                         .requestMatchers(HttpMethod.GET, "/api/sweets/**").permitAll()
-
+                        .requestMatchers("/api/stripe/webhook").permitAll()
                         // 🔒 PROFILE (JWT REQUIRED)
                         .requestMatchers("/api/profile/**")
                         .hasAnyRole("USER", "ADMIN")

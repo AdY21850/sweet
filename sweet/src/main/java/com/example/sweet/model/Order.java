@@ -36,4 +36,10 @@ public class Order {
 
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(name = "payment_intent_id", unique = true)
+    private String paymentIntentId;
+
+    @Column(name = "payment_status", length = 30)
+    private String paymentStatus = "PENDING";
 }
