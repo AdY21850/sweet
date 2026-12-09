@@ -134,9 +134,15 @@ public class OrderService {
             total = total.add(itemTotal);
         }
 
-        order.setTotalPrice(
-                total.setScale(2, RoundingMode.HALF_UP));
+        // Delivery fee (must match CartActivity)
+        BigDecimal deliveryFee = new BigDecimal("2.00");
 
+// Add delivery fee to order total
+        total = total.add(deliveryFee);
+
+        order.setTotalPrice(
+                total.setScale(2, RoundingMode.HALF_UP)
+        );
         // Save order first to obtain its database ID
         Order savedOrder = orderRepository.save(order);
 
