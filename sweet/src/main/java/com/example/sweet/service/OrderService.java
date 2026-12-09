@@ -52,9 +52,21 @@ public class OrderService {
 
             Sweet sweet = sweetRepository.findById(cartItem.getSweet().getId())
                     .orElseThrow(() -> new ResourceNotFoundException("Sweet not found"));
+//if the quantity is less return the quantity
+            int available = sweet.getQuantity();
+            int requested = cartItem.getQuantity();
 
-            if (sweet.getQuantity() < cartItem.getQuantity()) {
-                throw new IllegalStateException("Not enough stock for " + sweet.getName());
+            if (available < requested) {
+
+                String unitText = available == 1 ? "unit" : "units";
+                String verb = available == 1 ? "is" : "are";
+
+                throw new IllegalStateException(
+                        "Only " + available + " " + unitText +
+                                " of " + sweet.getName() +
+                                " " + verb + " available. You selected " +
+                                requested + "."
+                );
             }
 
             // Reduce stock
